@@ -3,8 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact | Mosaic Landscapes</title>
-<meta name="description" content="Contact Mosaic Landscapes for residential, commercial and tender enquiries across heritage landscapes, tree services, waste management, restoration and environmental services.">
+<title>Contact Us | Mosaic Landscapes</title>
+<meta name="description" content="Contact Mosaic Landscapes for residential, commercial and tender enquiries across heritage landscapes, tree services, waste management, restoration and environmental services in Greater London, the South East and South West of England.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://mosaiclandscapes.co.uk/contact.html">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Mosaic Landscapes">
+<meta property="og:title" content="Contact Us | Mosaic Landscapes">
+<meta property="og:description" content="Contact Mosaic Landscapes for residential, commercial and tender enquiries across heritage landscapes, tree services, waste management, restoration and environmental services.">
+<meta property="og:url" content="https://mosaiclandscapes.co.uk/contact.html">
+<meta property="og:locale" content="en_GB">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Contact Us | Mosaic Landscapes">
+<meta name="twitter:description" content="Contact Mosaic Landscapes for residential, commercial and tender enquiries across heritage landscapes, tree services, waste management, restoration and environmental services.">
+
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,6 +35,7 @@
       <ul>
         <li><a href="index.html#about">About</a></li>
         <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#notable-projects">Notable Projects</a></li>
         <li><a href="index.html#work">Our Work</a></li>
         <li><a href="index.html#tendering">Tendering</a></li>
         <li><a href="index.html#areas">Coverage</a></li>
@@ -66,14 +81,16 @@
         <div class="form-group">
           <label for="service">Service of interest</label>
           <select id="service" name="service">
-            <option value="Heritage Landscapes">Heritage Landscapes</option>
-            <option value="Tree Services & Biodiversity">Tree Services &amp; Biodiversity</option>
-            <option value="Sustainable Waste Management">Sustainable Waste Management</option>
-            <option value="Restoration Services">Restoration Services</option>
-            <option value="Environmental Services">Environmental Services</option>
-            <option value="Design & Consultation">Design &amp; Consultation</option>
-            <option value="Commercial Floristry & Seasonal Decor">Commercial Floristry &amp; Seasonal D&eacute;cor</option>
-            <option value="Greenwalls & Public Realm">Greenwalls &amp; Public Realm</option>
+            <option value="Landscape Design">Design — Landscape Design</option>
+            <option value="Heritage Landscapes">Construction — Heritage Landscapes</option>
+            <option value="Restoration Services">Construction — Restoration Services</option>
+            <option value="Greenwalls & Public Realm">Construction — Greenwalls &amp; Public Realm</option>
+            <option value="Sustainable Waste Management">Construction — Sustainable Waste Management</option>
+            <option value="Commercial Grounds Maintenance">Maintenance — Commercial Grounds Maintenance</option>
+            <option value="Tree Services & Biodiversity">Maintenance — Tree Services &amp; Biodiversity</option>
+            <option value="Commercial Floristry & Seasonal Decor">Maintenance — Commercial Floristry &amp; Seasonal D&eacute;cor</option>
+            <option value="Plant & Tree Supply">Supply — Plant &amp; Tree Supply</option>
+            <option value="Environmental & Site Consultancy">Consultation — Environmental &amp; Site Consultancy</option>
             <option value="Tender / Framework Enquiry">Tender / Framework Enquiry</option>
             <option value="Other">Other</option>
           </select>
@@ -151,6 +168,18 @@
 </footer>
 
 <script>
+  function syncBrandMarks() {
+    document.querySelectorAll('.brand-mark').forEach(function (mark) {
+      var main = mark.querySelector('.logo-main');
+      var sub = mark.querySelector('.logo-sub');
+      if (!main || !sub) return;
+      sub.style.width = main.getBoundingClientRect().width + 'px';
+    });
+  }
+  window.addEventListener('load', syncBrandMarks);
+  window.addEventListener('resize', syncBrandMarks);
+  document.addEventListener('DOMContentLoaded', syncBrandMarks);
+
   document.getElementById('contact-form').addEventListener('submit', function (e) {
     e.preventDefault();
     var name = document.getElementById('name').value;
